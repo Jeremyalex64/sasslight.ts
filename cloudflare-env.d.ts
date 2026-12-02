@@ -4,6 +4,7 @@
 
 interface CloudflareEnv {
   PRODUCTS_KV: KVNamespace;
+  PRODUCTS_BUCKET: R2Bucket;
   CACHE_BUCKET: R2Bucket;
   ASSETS: Fetcher;
   IMAGES: unknown;

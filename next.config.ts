@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 import withBundleAnalyzer from "@next/bundle-analyzer";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+initOpenNextCloudflareForDev();
 
 const nextConfig: NextConfig = {
   images: {
@@ -17,7 +20,8 @@ const nextConfig: NextConfig = {
   },
   compress: true,
   compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
+    removeConsole:
+      process.env.NODE_ENV === "production" ? { exclude: ["error"] } : false,
     reactRemoveProperties: process.env.NODE_ENV === "production",
   },
   experimental: {

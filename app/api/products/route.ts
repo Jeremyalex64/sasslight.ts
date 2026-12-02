@@ -7,10 +7,10 @@ export async function GET() {
     return NextResponse.json(products, {
       headers: {
         "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
-        "Content-Encoding": "gzip",
       },
     });
-  } catch {
+  } catch (error) {
+    console.error("Failed to fetch products:", error);
     return NextResponse.json(
       { error: "Failed to fetch products" },
       { status: 500 },
@@ -54,7 +54,8 @@ export async function POST(request: NextRequest) {
       categories,
     });
     return NextResponse.json(newProduct, { status: 201 });
-  } catch {
+  } catch (error) {
+    console.error("Failed to add product:", error);
     return NextResponse.json(
       { error: "Failed to add product" },
       { status: 500 },

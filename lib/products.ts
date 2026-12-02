@@ -1,8 +1,4 @@
-import {
-  S3Client,
-  PutObjectCommand,
-  GetObjectCommand,
-} from "@aws-sdk/client-s3";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export interface Product {
   id: string;
@@ -17,93 +13,31 @@ export interface Product {
 
 const PRODUCTS_KEY = "products.json";
 
-// Lazy-loaded in-memory storage
-let _inMemoryProducts: Product[] | null = null;
-
-function getInMemoryProducts(): Product[] {
-  if (_inMemoryProducts === null) {
-    _inMemoryProducts = [];
+function getProductsBucket() {
+  const bucket = getCloudflareContext().env.PRODUCTS_BUCKET;
+  if (!bucket) {
+    throw new Error("The PRODUCTS_BUCKET R2 binding is not configured");
   }
-  return _inMemoryProducts;
-}
-
-function setInMemoryProducts(products: Product[]): void {
-  _inMemoryProducts = products;
-}
-
-// Initialize S3 client for R2
-function getS3Client() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const accountId =
-    (globalThis as any).env?.CLOUDFLARE_ACCOUNT_ID ||
-    process.env.CLOUDFLARE_ACCOUNT_ID;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const accessKeyId =
-    (globalThis as any).env?.R2_API_ACCESS_KEY_ID ||
-    process.env.R2_API_ACCESS_KEY_ID;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const secretAccessKey =
-    (globalThis as any).env?.R2_API_SECRET_ACCESS_KEY ||
-    process.env.R2_API_SECRET_ACCESS_KEY;
-
-  if (!accountId || !accessKeyId || !secretAccessKey) {
-    console.warn("R2 credentials not found, using in-memory storage");
-    return null;
-  }
-
-  return new S3Client({
-    region: "auto",
-    endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
-    credentials: {
-      accessKeyId,
-      secretAccessKey,
-    },
-  });
+  return bucket;
 }
 
 export async function getProducts(): Promise<Product[]> {
-  try {
-    const s3 = getS3Client();
-    if (!s3) {
-      return getInMemoryProducts();
-    }
-
-    const command = new GetObjectCommand({
-      Bucket: "sasslight2",
-      Key: PRODUCTS_KEY,
-    });
-
-    const response = await s3.send(command);
-    const text = await response.Body?.transformToString();
-    console.log("Products from R2:", text);
-    return text ? JSON.parse(text) : [];
-  } catch (error) {
-    console.error("Error reading products:", error);
-    return getInMemoryProducts();
+  const object = await getProductsBucket().get(PRODUCTS_KEY);
+  if (!object) {
+    return [];
   }
+
+  const products: unknown = await object.json();
+  if (!Array.isArray(products)) {
+    throw new Error(`Invalid product data in R2 object "${PRODUCTS_KEY}"`);
+  }
+  return products as Product[];
 }
 
 export async function saveProducts(products: Product[]): Promise<void> {
-  try {
-    const s3 = getS3Client();
-    if (!s3) {
-      setInMemoryProducts(products);
-      return;
-    }
-
-    const command = new PutObjectCommand({
-      Bucket: "sasslight2",
-      Key: PRODUCTS_KEY,
-      Body: JSON.stringify(products),
-      ContentType: "application/json",
-    });
-
-    await s3.send(command);
-    console.log("Products saved to R2");
-  } catch (error) {
-    console.error("Error saving products:", error);
-    setInMemoryProducts(products);
-  }
+  await getProductsBucket().put(PRODUCTS_KEY, JSON.stringify(products), {
+    httpMetadata: { contentType: "application/json" },
+  });
 }
 
 export async function addProduct(

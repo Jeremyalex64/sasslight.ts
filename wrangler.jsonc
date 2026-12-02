@@ -2,15 +2,11 @@
  * SASSLIGHT — Cloudflare Workers deployment config
  * Docs: https://opennext.js.org/cloudflare
  *
- * DEPLOY STEPS:
- * 1. Login:        npx wrangler login
- * 2. Set secrets:  npx wrangler secret put ADMIN_PASSWORD
- *                   npx wrangler secret put ADMIN_SECRET
- *                   npx wrangler secret put CLOUDFLARE_ACCESS_KEY
- *                   npx wrangler secret put CLOUDFLARE_SECRET_ACCESS_KEY
- *                   npx wrangler secret put SANITY_API_TOKEN
- * 3. Preview:      npm run preview
- * 4. Deploy:       npm run deploy
+ * Product records are stored in the sasslight2 R2 bucket as products.json.
+ * The PRODUCTS_BUCKET binding uses the same bucket as the OpenNext cache.
+ *
+ * Deploy with: npx wrangler login && npm run deploy
+ * Add any app secrets with `npx wrangler secret put <NAME>`.
  */
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -38,6 +34,10 @@
     },
   ],
   "r2_buckets": [
+    {
+      "binding": "PRODUCTS_BUCKET",
+      "bucket_name": "sasslight2",
+    },
     {
       "binding": "CACHE_BUCKET",
       "bucket_name": "sasslight2",
