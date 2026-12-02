@@ -95,6 +95,19 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased">
       <head>
         <link rel="icon" href="/sasslight-logo.png" type="image/png" />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NFLBXZ4F"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
         <link
           rel="preconnect"
           href="https://pub-ce20785b75344a2485765616a6418c35.r2.dev"
@@ -140,6 +153,14 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans">
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-NFLBXZ4F"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <div id="root" style={{ minHeight: "100vh" }}>
           {children}
         </div>
