@@ -1,0 +1,56 @@
+[33m7318bff[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Add Google Tag Manager GTM-NFLBXZ4F
+[33m494695e[m Apply dark theme to all pages and optimize for Speed Index < 1s and CLS < 0.4
+[33m217e5a0[m Apply dark theme to products section and fix category layout
+[33m3219f0f[m Update blog pages to dark theme matching footer
+[33m7e8572a[m Comprehensive SEO optimization for first page ranking
+[33mb4154d2[m Fix build error - add CategoryContent for category pages
+[33m79da445[m Fix category selection blinking with client-side filtering
+[33m74390a3[m Fix page jumping and optimize loading speed
+[33m5ba6b53[m Add hover zoom animation to product images
+[33me961422[m Fix category filter layout instability
+[33m76003f3[m Optimize performance and improve typography
+[33ma795d08[m Optimize performance for Speed Index and LCP
+[33m8b21c79[m Add multiple categories and optimize performance
+[33md0b5494[m Fix accessibility and performance issues
+[33m5b78c8c[m Performance optimizations for CLS and Speed Index
+[33me119134[m Performance optimizations
+[33mb1a3883[m Fix Next.js 15 async params
+[33m94d67ab[m added categories and keywords for categories
+[33mce1e47f[m fixed products persistence across every refresh and redeploy
+[33m6fe8088[m Switch to R2 REST API for products storage
+[33m05ce1de[m Fix GitHub Actions to use --legacy-peer-deps
+[33m3e29cd9[m fixed persistent storage on every redeploy
+[33m336b185[m fixed product button not working
+[33mf97e329[m package.json
+[33maea4cd5[m Fix product storage and image upload for Cloudflare Workers
+[33m21f049b[m fixed add product button
+[33m05c9d7a[m Pass Sanity env vars to OpenNext build step
+[33m3ef0936[m Add Next.js build step and commit lockfile
+[33m3c6221e[m Update @opennextjs/cloudflare to fix loadManifest error
+[33mcb50ab3[m Fix R2 permissions
+[33medf80cf[m Align Sanity packages and add @sanity/vision for embedded studio
+[33m401d370[m Test CI/CD deploy
+[33mc2c4fc0[m package.json git commit --amend --package.json
+[33m9547238[m package.json
+[33m22202b2[m sanity implementation
+[33m8e0b7ea[m sanity
+[33m6823630[m studio redirect
+[33m17d1b36[m differences
+[33ma754ba4[m package.json
+[33mcba0f03[m wrangler.jsonc updated
+[33m52dfb57[m added active page styling
+[33mc7616ce[m fixed admin route not workinng
+[33m19618bf[m Fix workflow: use @opennextjs/cloudflare build for proper Cloudflare deployment
+[33m8e710b7[m Trigger Cloudflare Workers deployment
+[33m57bdfc4[m Fix GitHub Actions: use Node.js 22 and npm install
+[33mc9de466[m Trigger Cloudflare Workers deployment
+[33m5f959d6[m Add GitHub Actions for Cloudflare Workers deployment
+[33m5659179[m Fix Resend initialization, Sanity config, and deprecation warning
+[33m59d5d31[m Fix Resend initialization and deprecation warning
+[33m0ccad64[m initial commit
+[33md26b57b[m[33m ([m[1;32mjeremyalex64-fix-project-issues[m[33m)[m fix-typescript-error-page
+[33m82ff9be[m fix-typescript-error
+[33md34f4c8[m[33m ([m[1;32mmaster[m[33m)[m first commit
+[33m795928b[m Fix image upload with R2 and resolve controlled input warnings
+[33me511a82[m initial commit
+[33me705c31[m Initial commit from Create Next App
