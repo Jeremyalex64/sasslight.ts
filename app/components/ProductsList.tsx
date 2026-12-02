@@ -19,7 +19,10 @@ export default function ProductsList({
 
   const fetchProducts = useCallback(async () => {
     try {
-      const res = await fetch("/api/products");
+      const res = await fetch("/api/products", { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error(`Products request failed with status ${res.status}`);
+      }
       const data = (await res.json()) as Product[];
       setProducts(data);
     } catch (error) {

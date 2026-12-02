@@ -13,7 +13,10 @@ export default function AdminDashboard() {
 
   const fetchProducts = async () => {
     try {
-      const res = await fetch("/api/products");
+      const res = await fetch("/api/products", { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error(`Products request failed with status ${res.status}`);
+      }
       const data = await res.json();
       setProducts(data as Product[]);
     } catch (error) {
