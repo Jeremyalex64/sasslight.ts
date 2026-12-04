@@ -2,7 +2,10 @@ import { Metadata } from "next";
 import { seoCategories } from "@/lib/seo-categories";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { getProducts } from "@/lib/products";
 import CategoryContent from "../CategoryContent";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -73,6 +76,8 @@ export default async function CategoryPage({
     );
   }
 
+  const products = await getProducts();
+
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
       <Navigation />
@@ -87,7 +92,7 @@ export default async function CategoryPage({
               {category.keywords.slice(0, 3).join(", ")}
             </p>
           </div>
-          <CategoryContent />
+          <CategoryContent products={products} />
         </div>
       </main>
       <Footer />

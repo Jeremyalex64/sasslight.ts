@@ -1,9 +1,10 @@
 import { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { getProducts } from "@/lib/products";
 import HomeContent from "./HomeContent";
 
-export const revalidate = 300; // Revalidate every 5 minutes
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title:
@@ -41,7 +42,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const products = await getProducts();
+
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
       <Navigation />
@@ -56,7 +59,7 @@ export default function HomePage() {
               software, courses, and exclusive deals at unbeatable prices.
             </p>
           </div>
-          <HomeContent />
+          <HomeContent products={products} />
         </div>
       </main>
       <Footer />

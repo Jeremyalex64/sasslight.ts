@@ -1,38 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Product } from "@/lib/products";
+import type { Product } from "@/lib/products";
 
 const PRODUCTS_PER_PAGE = 20;
 
 interface ProductsListProps {
+  products: Product[];
   categoryFilter?: string | null;
 }
 
 export default function ProductsList({
+  products,
   categoryFilter,
-}: ProductsListProps = {}) {
-  const [products, setProducts] = useState<Product[]>([]);
+}: ProductsListProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
-
-  const fetchProducts = useCallback(async () => {
-    try {
-      const res = await fetch("/api/products", { cache: "no-store" });
-      if (!res.ok) {
-        throw new Error(`Products request failed with status ${res.status}`);
-      }
-      const data = (await res.json()) as Product[];
-      setProducts(data);
-    } catch (error) {
-      console.error("Error fetching products:", error);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchProducts();
-  }, [fetchProducts]);
 
   useEffect(() => {
     setCurrentPage(1);
