@@ -18,6 +18,7 @@ const Footer = dynamic(() => import("@/components/Footer"), {
 });
 
 export const revalidate = 3600;
+const siteUrl = "https://sasslight.jeremyalex64.workers.dev";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -43,30 +44,51 @@ export async function generateMetadata({
     post.seo?.metaDescription ||
     post.excerpt ||
     `Read ${post.title} on Sasslight Blog`;
+  const openGraphTitle = post.seo?.ogTitle || title;
+  const openGraphDescription = post.seo?.ogDescription || description;
   const ogImage = post.seo?.ogImage || post.coverImage;
+  const ogImageUrl = ogImage
+    ? urlFor(ogImage).width(1200).height(630).url()
+    : undefined;
+  const canonicalUrl = post.seo?.canonicalUrl || `/blogs/${slug}`;
 
   return {
     title,
     description,
     keywords: post.seo?.keywords,
-    robots: post.seo?.noIndex ? { index: false, follow: false } : undefined,
+    robots: post.seo?.noIndex
+      ? { index: false, follow: true }
+      : undefined,
     alternates: {
-      canonical: `/blogs/${slug}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
-      title,
-      description,
+      title: openGraphTitle,
+      description: openGraphDescription,
       type: "article",
       publishedTime: post.publishedAt,
-      url: `https://sasslight.jeremyalex64.workers.dev/blogs/${slug}`,
+      modifiedTime: post._updatedAt,
+      url: new URL(canonicalUrl, siteUrl).toString(),
       siteName: "Sasslight",
-      images: ogImage ? [urlFor(ogImage).width(1200).height(630).url()] : [],
+      images: ogImageUrl
+        ? [
+            {
+              url: ogImageUrl,
+              width: 1200,
+              height: 630,
+              alt:
+                post.seo?.ogImage?.alt ||
+                post.coverImage?.alt ||
+                post.title,
+            },
+          ]
+        : [],
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
-      images: ogImage ? [urlFor(ogImage).width(1200).height(630).url()] : [],
+      title: openGraphTitle,
+      description: openGraphDescription,
+      images: ogImageUrl ? [ogImageUrl] : [],
     },
   };
 }
@@ -80,11 +102,50 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   const relatedPosts = await getRelatedPosts(slug, post.categories || [], 3);
+  const canonicalUrl = post.seo?.canonicalUrl
+    ? new URL(post.seo.canonicalUrl, siteUrl).toString()
+    : `${siteUrl}/blogs/${slug}`;
+  const articleImage = post.seo?.ogImage || post.coverImage;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description:
+      post.seo?.metaDescription ||
+      post.excerpt ||
+      `Read ${post.title} on Sasslight Blog`,
+    image: articleImage
+      ? [urlFor(articleImage).width(1200).height(630).url()]
+      : undefined,
+    datePublished: post.publishedAt,
+    dateModified: post._updatedAt,
+    author: {
+      "@type": post.author ? "Person" : "Organization",
+      name: post.author || "Sasslight",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Sasslight",
+      url: siteUrl,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    },
+  };
+  const articleJsonLdString = JSON.stringify(articleJsonLd).replace(
+    /</g,
+    "\\u003c",
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-900">
       <Navigation />
       <main className="flex-1">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: articleJsonLdString }}
+        />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
           <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
             <article className="flex-1 max-w-3xl w-full">

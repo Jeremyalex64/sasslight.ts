@@ -6,18 +6,28 @@ export interface BlogPostListItem {
   slug: { current: string };
   publishedAt: string;
   excerpt?: string;
-  coverImage?: unknown;
+  coverImage?: SanityImage;
   author?: string;
   categories?: string[];
 }
 
+type SanityImage = {
+  alt?: string;
+  asset?: { _ref?: string; _id?: string };
+};
+
 export interface BlogPost extends BlogPostListItem {
   content: unknown[];
+  _updatedAt?: string;
   seo?: {
+    focusKeyword?: string;
     metaTitle?: string;
     metaDescription?: string;
-    ogImage?: unknown;
+    canonicalUrl?: string;
     noIndex?: boolean;
+    ogTitle?: string;
+    ogDescription?: string;
+    ogImage?: SanityImage;
     keywords?: string[];
   };
 }
@@ -35,8 +45,19 @@ const postListFields = `
 
 const postFields = `
   ${postListFields},
+  _updatedAt,
   content,
-  seo
+  seo {
+    focusKeyword,
+    metaTitle,
+    metaDescription,
+    canonicalUrl,
+    noIndex,
+    ogTitle,
+    ogDescription,
+    ogImage,
+    keywords
+  }
 `;
 
 export async function getAllPosts(): Promise<BlogPostListItem[]> {

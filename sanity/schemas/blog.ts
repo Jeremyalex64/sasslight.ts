@@ -58,17 +58,23 @@ export const schemaTypes = [
     name: "blog",
     title: "Blog Post",
     type: "document",
+    groups: [
+      { name: "content", title: "Content" },
+      { name: "seo", title: "SEO" },
+    ],
     fields: [
       defineField({
         name: "title",
         title: "Title",
         type: "string",
+        group: "content",
         validation: (Rule) => Rule.required(),
       }),
       defineField({
         name: "slug",
         title: "Slug",
         type: "slug",
+        group: "content",
         options: {
           source: "title",
           maxLength: 96,
@@ -79,12 +85,14 @@ export const schemaTypes = [
         name: "publishedAt",
         title: "Published At",
         type: "datetime",
+        group: "content",
         initialValue: () => new Date().toISOString(),
       }),
       defineField({
         name: "excerpt",
         title: "Excerpt",
         type: "text",
+        group: "content",
         rows: 3,
         description: "Short description for SEO and previews",
       }),
@@ -92,6 +100,7 @@ export const schemaTypes = [
         name: "content",
         title: "Content",
         type: "array",
+        group: "content",
         of: [
           { type: "dataTable" },
           {
@@ -369,6 +378,7 @@ export const schemaTypes = [
         name: "coverImage",
         title: "Cover Image",
         type: "image",
+        group: "content",
         options: { hotspot: true },
         fields: [
           {
@@ -382,70 +392,20 @@ export const schemaTypes = [
       defineField({
         name: "seo",
         title: "SEO",
-        description: "Search Engine Optimization settings for this post",
-        type: "object",
-        fields: [
-          defineField({
-            name: "metaTitle",
-            title: "Meta Title",
-            type: "string",
-            description:
-              "Override the default page title. Best practice: 50-60 characters, include main keyword at the beginning",
-            validation: (Rule) =>
-              Rule.max(60).warning(
-                "Meta titles longer than 60 characters may be truncated in search results",
-              ),
-          }),
-          defineField({
-            name: "metaDescription",
-            title: "Meta Description",
-            type: "text",
-            rows: 3,
-            description:
-              "Override the default excerpt. Best practice: 150-160 characters, include keywords and call-to-action",
-            validation: (Rule) =>
-              Rule.max(160).warning(
-                "Meta descriptions longer than 160 characters may be truncated in search results",
-              ),
-          }),
-          defineField({
-            name: "ogImage",
-            title: "Open Graph Image",
-            type: "image",
-            description:
-              "Image shown when sharing on social media (Facebook, Twitter, LinkedIn). Recommended size: 1200x630px",
-            options: { hotspot: true },
-          }),
-          defineField({
-            name: "noIndex",
-            title: "No Index",
-            type: "boolean",
-            description:
-              "⚠️ Enable this to prevent search engines from indexing this page. Use only for draft or private content.",
-            initialValue: false,
-          }),
-          defineField({
-            name: "keywords",
-            title: "Keywords",
-            type: "array",
-            of: [{ type: "string" }],
-            description:
-              "SEO keywords for this post. Add 3-5 relevant keywords separated by commas. Focus on long-tail keywords.",
-            options: {
-              layout: "tags",
-            },
-          }),
-        ],
+        type: "seo",
+        group: "seo",
       }),
       defineField({
         name: "author",
         title: "Author",
         type: "string",
+        group: "content",
       }),
       defineField({
         name: "categories",
         title: "Categories",
         type: "array",
+        group: "content",
         of: [{ type: "string" }],
         options: {
           layout: "tags",
@@ -455,6 +415,7 @@ export const schemaTypes = [
         name: "relatedPosts",
         title: "Related Posts",
         type: "array",
+        group: "content",
         of: [
           {
             type: "reference",
