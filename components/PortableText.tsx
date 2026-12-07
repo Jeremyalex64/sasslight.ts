@@ -2,6 +2,19 @@ import { PortableText as PortableTextComponent } from "@portabletext/react";
 import Image from "next/image";
 import { urlFor } from "@/sanity/image-url";
 
+type DataTableRow = {
+  _key?: string;
+  cells?: (string | null | undefined)[] | null;
+};
+
+type DataTableValue = {
+  _key?: string;
+  title?: string;
+  columns?: (string | null | undefined)[] | null;
+  rows?: (DataTableRow | null)[] | null;
+  note?: string;
+};
+
 const components = {
   types: {
     image: ({ value }: any) => {
@@ -115,6 +128,94 @@ const components = {
             components={components}
           />
         </div>
+      );
+    },
+    dataTable: ({ value }: { value?: DataTableValue }) => {
+      const columns = Array.isArray(value?.columns) ? value.columns : [];
+      const rows = Array.isArray(value?.rows)
+        ? value.rows.filter(
+            (row): row is DataTableRow =>
+              Boolean(row) && typeof row === "object",
+          )
+        : [];
+      const title =
+        typeof value?.title === "string" && value.title.trim()
+          ? value.title
+          : undefined;
+      const note =
+        typeof value?.note === "string" && value.note.trim()
+          ? value.note
+          : undefined;
+      const blockKey = value?._key ?? "data-table";
+
+      if (columns.length === 0) {
+        if (!title && !note) return null;
+        return (
+          <figure className="my-8">
+            {title ? (
+              <figcaption className="mb-2 font-semibold text-gray-900 dark:text-gray-100">
+                {title}
+              </figcaption>
+            ) : null}
+            {note ? (
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                {note}
+              </p>
+            ) : null}
+          </figure>
+        );
+      }
+
+      return (
+        <figure className="my-8">
+          <div className="max-w-full overflow-x-auto">
+            <table className="w-full min-w-max border-collapse text-left text-sm text-gray-800 dark:text-gray-200">
+              {title ? (
+                <caption className="mb-3 text-left text-base font-semibold text-gray-900 dark:text-gray-100">
+                  {title}
+                </caption>
+              ) : null}
+              <thead>
+                <tr>
+                  {columns.map((column, columnIndex) => (
+                    <th
+                      key={`${blockKey}-column-${columnIndex}`}
+                      scope="col"
+                      className="border border-gray-300 bg-gray-100 px-4 py-2 font-semibold text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
+                    >
+                      {column ?? ""}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row, rowIndex) => {
+                  const rowKey =
+                    row._key ?? `${blockKey}-row-${rowIndex}`;
+                  const cells = Array.isArray(row.cells) ? row.cells : [];
+
+                  return (
+                    <tr key={rowKey}>
+                      {columns.map((_, columnIndex) => (
+                        <td
+                          key={`${rowKey}-cell-${columnIndex}`}
+                          className="border border-gray-300 px-4 py-2 align-top dark:border-gray-700"
+                        >
+                          {cells[columnIndex] ?? ""}
+                        </td>
+                      ))}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {note ? (
+            <figcaption className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+              {note}
+            </figcaption>
+          ) : null}
+        </figure>
       );
     },
   },

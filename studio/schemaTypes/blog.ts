@@ -93,6 +93,7 @@ export const schemaTypes = [
         title: "Content",
         type: "array",
         of: [
+          { type: "dataTable" },
           {
             type: "block",
             styles: [
