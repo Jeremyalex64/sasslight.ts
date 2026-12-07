@@ -20,6 +20,23 @@ const Footer = dynamic(() => import("@/components/Footer"), {
 export const revalidate = 3600;
 const siteUrl = "https://sasslight.com";
 
+function AdPlaceholder({ showLabel = false }: { showLabel?: boolean }) {
+  return (
+    <div className="bg-gray-800 rounded-lg shadow-md p-3 sm:p-4">
+      {showLabel ? (
+        <div className="text-center text-gray-500 text-xs sm:text-sm">
+          Advertisement Space
+        </div>
+      ) : null}
+      <div
+        className={`w-full h-48 sm:h-64 bg-gray-700 rounded ${showLabel ? "mt-2" : ""} flex items-center justify-center`}
+      >
+        <span className="text-gray-500 text-xs sm:text-sm">300x250 Ad</span>
+      </div>
+    </div>
+  );
+}
+
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -176,6 +193,8 @@ export default async function BlogPostPage({ params }: PageProps) {
     /</g,
     "\\u003c",
   );
+  const contentBlocks = Array.isArray(post.content) ? post.content : [];
+  const contentMidpoint = Math.floor(contentBlocks.length / 2);
   const faqQuestions = getFaqQuestions(post.content);
   const faqJsonLdString =
     faqQuestions.length > 0
@@ -245,6 +264,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </div>
               </header>
 
+              <div className="my-6 sm:my-8 lg:hidden">
+                <AdPlaceholder showLabel />
+              </div>
+
               {post.excerpt ? (
                 <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-6 sm:mb-8 leading-relaxed">
                   {post.excerpt}
@@ -252,20 +275,21 @@ export default async function BlogPostPage({ params }: PageProps) {
               ) : null}
 
               <div className="prose prose-invert prose-sm sm:prose-base md:prose-lg max-w-none prose-headings:text-white prose-p:text-gray-300 prose-a:text-amber-500 prose-strong:text-white">
-                <PortableText value={post.content} />
+                <PortableText value={contentBlocks.slice(0, contentMidpoint)} />
+              </div>
+
+              <div className="my-6 sm:my-8 lg:hidden">
+                <AdPlaceholder />
+              </div>
+
+              <div className="prose prose-invert prose-sm sm:prose-base md:prose-lg max-w-none prose-headings:text-white prose-p:text-gray-300 prose-a:text-amber-500 prose-strong:text-white">
+                <PortableText value={contentBlocks.slice(contentMidpoint)} />
               </div>
             </article>
 
             <aside className="w-full lg:w-80 space-y-4 sm:space-y-6">
-              <div className="bg-gray-800 rounded-lg shadow-md p-3 sm:p-4">
-                <div className="text-center text-gray-500 text-xs sm:text-sm">
-                  Advertisement Space
-                </div>
-                <div className="w-full h-48 sm:h-64 bg-gray-700 rounded mt-2 flex items-center justify-center">
-                  <span className="text-gray-500 text-xs sm:text-sm">
-                    300x250 Ad
-                  </span>
-                </div>
+              <div className="hidden lg:block">
+                <AdPlaceholder showLabel />
               </div>
 
               {post.categories && post.categories.length > 0 ? (
@@ -326,12 +350,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </div>
               </div>
 
-              <div className="bg-gray-800 rounded-lg shadow-md p-3 sm:p-4">
-                <div className="w-full h-48 sm:h-64 bg-gray-700 rounded flex items-center justify-center">
-                  <span className="text-gray-500 text-xs sm:text-sm">
-                    300x250 Ad
-                  </span>
-                </div>
+              <div className="hidden lg:block">
+                <AdPlaceholder />
               </div>
             </aside>
           </div>
