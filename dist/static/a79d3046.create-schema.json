@@ -51,6 +51,9 @@
       {
         "of": [
           {
+            "type": "dataTable"
+          },
+          {
             "lists": [
               {
                 "value": "bullet",
@@ -711,6 +714,288 @@
             "type": "object",
             "name": "callout",
             "title": "Callout Box"
+          },
+          {
+            "fields": [
+              {
+                "of": [
+                  {
+                    "lists": [
+                      {
+                        "value": "bullet",
+                        "title": "Bulleted list"
+                      },
+                      {
+                        "value": "number",
+                        "title": "Numbered list"
+                      }
+                    ],
+                    "marks": {
+                      "annotations": [
+                        {
+                          "i18nTitleKey": "inputs.portable-text.annotation.link",
+                          "options": {
+                            "modal": {
+                              "type": "popover"
+                            }
+                          },
+                          "fields": [
+                            {
+                              "validation": [
+                                {
+                                  "level": "error",
+                                  "rules": [
+                                    {
+                                      "flag": "uri",
+                                      "constraint": {
+                                        "options": {
+                                          "scheme": [
+                                            "/^http$/",
+                                            "/^https$/",
+                                            "/^tel$/",
+                                            "/^mailto$/"
+                                          ],
+                                          "allowRelative": true,
+                                          "relativeOnly": false,
+                                          "allowCredentials": false
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "description": "A valid web, email, phone, or relative link.",
+                              "name": "href",
+                              "type": "url",
+                              "title": "Link"
+                            }
+                          ],
+                          "name": "link",
+                          "type": "object"
+                        }
+                      ],
+                      "decorators": [
+                        {
+                          "value": "strong",
+                          "title": "Strong"
+                        },
+                        {
+                          "value": "em",
+                          "title": "Italic"
+                        },
+                        {
+                          "value": "code",
+                          "title": "Code"
+                        },
+                        {
+                          "value": "underline",
+                          "title": "Underline"
+                        },
+                        {
+                          "value": "strike-through",
+                          "title": "Strike"
+                        }
+                      ]
+                    },
+                    "of": [],
+                    "styles": [
+                      {
+                        "value": "normal",
+                        "title": "Normal"
+                      },
+                      {
+                        "value": "h1",
+                        "title": "Heading 1"
+                      },
+                      {
+                        "value": "h2",
+                        "title": "Heading 2"
+                      },
+                      {
+                        "value": "h3",
+                        "title": "Heading 3"
+                      },
+                      {
+                        "value": "h4",
+                        "title": "Heading 4"
+                      },
+                      {
+                        "value": "h5",
+                        "title": "Heading 5"
+                      },
+                      {
+                        "value": "h6",
+                        "title": "Heading 6"
+                      },
+                      {
+                        "value": "blockquote",
+                        "title": "Quote"
+                      }
+                    ],
+                    "type": "block"
+                  }
+                ],
+                "name": "leftColumn",
+                "type": "array",
+                "title": "Left Column Content"
+              },
+              {
+                "of": [
+                  {
+                    "lists": [
+                      {
+                        "value": "bullet",
+                        "title": "Bulleted list"
+                      },
+                      {
+                        "value": "number",
+                        "title": "Numbered list"
+                      }
+                    ],
+                    "marks": {
+                      "annotations": [
+                        {
+                          "i18nTitleKey": "inputs.portable-text.annotation.link",
+                          "options": {
+                            "modal": {
+                              "type": "popover"
+                            }
+                          },
+                          "fields": [
+                            {
+                              "validation": [
+                                {
+                                  "level": "error",
+                                  "rules": [
+                                    {
+                                      "flag": "uri",
+                                      "constraint": {
+                                        "options": {
+                                          "scheme": [
+                                            "/^http$/",
+                                            "/^https$/",
+                                            "/^tel$/",
+                                            "/^mailto$/"
+                                          ],
+                                          "allowRelative": true,
+                                          "relativeOnly": false,
+                                          "allowCredentials": false
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "description": "A valid web, email, phone, or relative link.",
+                              "name": "href",
+                              "type": "url",
+                              "title": "Link"
+                            }
+                          ],
+                          "name": "link",
+                          "type": "object"
+                        }
+                      ],
+                      "decorators": [
+                        {
+                          "value": "strong",
+                          "title": "Strong"
+                        },
+                        {
+                          "value": "em",
+                          "title": "Italic"
+                        },
+                        {
+                          "value": "code",
+                          "title": "Code"
+                        },
+                        {
+                          "value": "underline",
+                          "title": "Underline"
+                        },
+                        {
+                          "value": "strike-through",
+                          "title": "Strike"
+                        }
+                      ]
+                    },
+                    "of": [],
+                    "styles": [
+                      {
+                        "value": "normal",
+                        "title": "Normal"
+                      },
+                      {
+                        "value": "h1",
+                        "title": "Heading 1"
+                      },
+                      {
+                        "value": "h2",
+                        "title": "Heading 2"
+                      },
+                      {
+                        "value": "h3",
+                        "title": "Heading 3"
+                      },
+                      {
+                        "value": "h4",
+                        "title": "Heading 4"
+                      },
+                      {
+                        "value": "h5",
+                        "title": "Heading 5"
+                      },
+                      {
+                        "value": "h6",
+                        "title": "Heading 6"
+                      },
+                      {
+                        "value": "blockquote",
+                        "title": "Quote"
+                      }
+                    ],
+                    "type": "block"
+                  }
+                ],
+                "name": "rightColumn",
+                "type": "array",
+                "title": "Right Column Content"
+              },
+              {
+                "options": {
+                  "list": [
+                    {
+                      "title": "50/50",
+                      "value": "50-50"
+                    },
+                    {
+                      "title": "60/40",
+                      "value": "60-40"
+                    },
+                    {
+                      "title": "70/30",
+                      "value": "70-30"
+                    },
+                    {
+                      "title": "40/60",
+                      "value": "40-60"
+                    },
+                    {
+                      "title": "30/70",
+                      "value": "30-70"
+                    }
+                  ]
+                },
+                "initialValue": "50-50",
+                "description": "Width ratio between left and right columns",
+                "name": "ratio",
+                "type": "string",
+                "title": "Column Ratio"
+              }
+            ],
+            "type": "object",
+            "name": "twoColumn",
+            "title": "Two Column Layout"
           }
         ],
         "name": "content",
@@ -732,74 +1017,8 @@
         "type": "image"
       },
       {
-        "description": "Search Engine Optimization settings for this post",
-        "fields": [
-          {
-            "validation": [
-              {
-                "level": "warning",
-                "rules": [
-                  {
-                    "flag": "max",
-                    "constraint": 60
-                  }
-                ],
-                "message": "Meta titles longer than 60 characters may be truncated in search results"
-              }
-            ],
-            "description": "Override the default page title. Best practice: 50-60 characters, include main keyword at the beginning",
-            "name": "metaTitle",
-            "type": "string"
-          },
-          {
-            "rows": 3,
-            "validation": [
-              {
-                "level": "warning",
-                "rules": [
-                  {
-                    "flag": "max",
-                    "constraint": 160
-                  }
-                ],
-                "message": "Meta descriptions longer than 160 characters may be truncated in search results"
-              }
-            ],
-            "description": "Override the default excerpt. Best practice: 150-160 characters, include keywords and call-to-action",
-            "name": "metaDescription",
-            "type": "text"
-          },
-          {
-            "options": {
-              "hotspot": true
-            },
-            "description": "Image shown when sharing on social media (Facebook, Twitter, LinkedIn). Recommended size: 1200x630px",
-            "name": "ogImage",
-            "type": "image",
-            "title": "Open Graph Image"
-          },
-          {
-            "initialValue": false,
-            "description": "⚠️ Enable this to prevent search engines from indexing this page. Use only for draft or private content.",
-            "name": "noIndex",
-            "type": "boolean"
-          },
-          {
-            "options": {
-              "layout": "tags"
-            },
-            "description": "SEO keywords for this post. Add 3-5 relevant keywords separated by commas. Focus on long-tail keywords.",
-            "of": [
-              {
-                "type": "string"
-              }
-            ],
-            "name": "keywords",
-            "type": "array"
-          }
-        ],
         "name": "seo",
-        "type": "object",
+        "type": "seo",
         "title": "SEO"
       },
       {
@@ -817,10 +1036,238 @@
         ],
         "name": "categories",
         "type": "array"
+      },
+      {
+        "description": "Select related blog posts to display",
+        "of": [
+          {
+            "to": [
+              {
+                "type": "blog"
+              }
+            ],
+            "type": "reference",
+            "title": "Reference to blog post"
+          }
+        ],
+        "name": "relatedPosts",
+        "type": "array"
       }
     ],
     "name": "blog",
     "type": "document",
     "title": "Blog Post"
+  },
+  {
+    "fields": [
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 1
+              }
+            ],
+            "message": "Add at least one column."
+          }
+        ],
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "columns",
+        "type": "array"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 1
+              }
+            ],
+            "message": "Add at least one row."
+          },
+          {
+            "level": "warning",
+            "rules": [
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "of": [
+                  {
+                    "type": "string"
+                  }
+                ],
+                "name": "cells",
+                "type": "array"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "rows",
+        "type": "array"
+      },
+      {
+        "name": "note",
+        "type": "string"
+      }
+    ],
+    "name": "dataTable",
+    "type": "object"
+  },
+  {
+    "fields": [
+      {
+        "name": "focusKeyword",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "warning",
+            "rules": [
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "description": "Search result title; aim for 50–60 characters.",
+        "name": "metaTitle",
+        "type": "string"
+      },
+      {
+        "rows": 3,
+        "validation": [
+          {
+            "level": "warning",
+            "rules": [
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "description": "Search result summary; aim for 140–160 characters.",
+        "name": "metaDescription",
+        "type": "text"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "description": "Optional canonical URL override.",
+        "name": "canonicalUrl",
+        "type": "url",
+        "title": "Canonical URL"
+      },
+      {
+        "initialValue": false,
+        "description": "Prevent search engines from indexing this post.",
+        "name": "noIndex",
+        "type": "boolean"
+      },
+      {
+        "description": "Optional title for social sharing; defaults to the meta title.",
+        "name": "ogTitle",
+        "type": "string",
+        "title": "Open Graph Title"
+      },
+      {
+        "rows": 3,
+        "description": "Optional description for social sharing; defaults to the meta description.",
+        "name": "ogDescription",
+        "type": "text",
+        "title": "Open Graph Description"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "description": "Optional social image; defaults to the cover image.",
+        "fields": [
+          {
+            "description": "Describe this image for screen readers.",
+            "name": "alt",
+            "type": "string",
+            "title": "Alt text"
+          }
+        ],
+        "name": "ogImage",
+        "type": "image",
+        "title": "Open Graph Image"
+      },
+      {
+        "options": {
+          "layout": "tags"
+        },
+        "description": "Legacy field retained for existing post data.",
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "keywords",
+        "type": "array"
+      }
+    ],
+    "name": "seo",
+    "type": "object",
+    "title": "SEO"
   }
 ]

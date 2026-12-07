@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-10-06T19:20:17.250Z",
+  "createdAt": "2026-12-07T09:55:05.056Z",
   "studioVersion": "5.31.2",
   "version": 3,
   "workspaces": [
@@ -13,7 +13,7 @@
       },
       "name": "sasslight",
       "projectId": "uufsl4zl",
-      "schema": "65cbbacd.create-schema.json",
+      "schema": "a79d3046.create-schema.json",
       "title": "Sasslight Blog",
       "tools": "a1fd46b5.create-tools.json"
     }

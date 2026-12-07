@@ -24,6 +24,45 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function getFaqQuestions(content: unknown) {
+  if (!Array.isArray(content)) return [];
+
+  return content.flatMap((block) => {
+    if (!isRecord(block) || block._type !== "faq" || !Array.isArray(block.items)) {
+      return [];
+    }
+
+    return block.items.flatMap((item) => {
+      if (
+        !isRecord(item) ||
+        typeof item.question !== "string" ||
+        typeof item.answer !== "string"
+      ) {
+        return [];
+      }
+
+      const question = item.question.trim();
+      const answer = item.answer.trim();
+      if (!question || !answer) return [];
+
+      return [
+        {
+          "@type": "Question" as const,
+          name: question,
+          acceptedAnswer: {
+            "@type": "Answer" as const,
+            text: answer,
+          },
+        },
+      ];
+    });
+  });
+}
+
 export async function generateStaticParams() {
   const slugs = await getPostSlugs();
   return slugs.map((slug) => ({ slug }));
@@ -137,6 +176,15 @@ export default async function BlogPostPage({ params }: PageProps) {
     /</g,
     "\\u003c",
   );
+  const faqQuestions = getFaqQuestions(post.content);
+  const faqJsonLdString =
+    faqQuestions.length > 0
+      ? JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqQuestions,
+        }).replace(/</g, "\\u003c")
+      : null;
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-900">
@@ -146,6 +194,12 @@ export default async function BlogPostPage({ params }: PageProps) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: articleJsonLdString }}
         />
+        {faqJsonLdString ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: faqJsonLdString }}
+          />
+        ) : null}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
           <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
             <article className="flex-1 max-w-3xl w-full">

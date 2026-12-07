@@ -1,4 +1,4 @@
-import { defineType, defineField } from "sanity";
+import { defineArrayMember, defineType, defineField } from "sanity";
 
 const fontFamilies = [
   { title: "Inter", value: "Inter, sans-serif" },
@@ -102,6 +102,7 @@ export const schemaTypes = [
         type: "array",
         group: "content",
         of: [
+          defineArrayMember({ type: "faq" }),
           { type: "dataTable" },
           {
             type: "block",

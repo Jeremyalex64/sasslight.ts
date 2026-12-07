@@ -15,6 +15,18 @@ type DataTableValue = {
   note?: string;
 };
 
+type FaqItemValue = {
+  _key?: string;
+  question?: string;
+  answer?: string;
+};
+
+type FaqValue = {
+  _key?: string;
+  title?: string;
+  items?: (FaqItemValue | null)[] | null;
+};
+
 const components = {
   types: {
     image: ({ value }: any) => {
@@ -216,6 +228,50 @@ const components = {
             </figcaption>
           ) : null}
         </figure>
+      );
+    },
+    faq: ({ value }: { value?: FaqValue }) => {
+      const items = Array.isArray(value?.items)
+        ? value.items.filter(
+            (item): item is FaqItemValue =>
+              item !== null &&
+              typeof item.question === "string" &&
+              item.question.trim().length > 0 &&
+              typeof item.answer === "string" &&
+              item.answer.trim().length > 0,
+          )
+        : [];
+      if (items.length === 0) return null;
+
+      const title =
+        typeof value?.title === "string" && value.title.trim()
+          ? value.title
+          : "Frequently Asked Questions";
+
+      return (
+        <section
+          aria-label={title}
+          className="my-8 rounded-xl border border-gray-700 bg-gray-800/80 p-4 shadow-sm sm:p-6"
+        >
+          <h2 className="mb-4 text-xl font-bold text-white sm:text-2xl">
+            {title}
+          </h2>
+          <div className="divide-y divide-gray-700">
+            {items.map((item, index) => (
+              <details
+                key={item._key ?? `${value?._key ?? "faq"}-${index}`}
+                className="py-4 first:pt-0 last:pb-0"
+              >
+                <summary className="cursor-pointer font-semibold text-gray-100 marker:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400">
+                  {item.question}
+                </summary>
+                <p className="mt-3 whitespace-pre-line leading-relaxed text-gray-300">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
       );
     },
   },

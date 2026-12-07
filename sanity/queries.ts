@@ -46,7 +46,13 @@ const postListFields = `
 const postFields = `
   ${postListFields},
   _updatedAt,
-  content,
+  content[]{
+    ...,
+    _type == "faq" => {
+      title,
+      items[]{_key, question, answer}
+    }
+  },
   seo {
     focusKeyword,
     metaTitle,
