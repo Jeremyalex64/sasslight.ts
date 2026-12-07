@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -96,11 +95,10 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased">
       <head>
         <link rel="icon" href="/sasslight-logo.png" type="image/png" />
-        <Script
+        <script
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6021672742607984"
           async
           crossOrigin="anonymous"
-          strategy="beforeInteractive"
         />
         <script
           async
