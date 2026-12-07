@@ -73,7 +73,7 @@ export type SeoPanelData = SeoAnalysisInput & {
 };
 
 const panelStyle: React.CSSProperties = {
-  border: "1px solid #dfe3e8",
+  border: "1px solid #cbd5e1",
   borderRadius: 8,
   padding: 16,
   marginBottom: 16,
@@ -85,7 +85,7 @@ export function SeoPanels({ data }: { data: SeoPanelData }) {
   const displayTitle = data.metaTitle || data.title || "Post title";
   const displayDescription =
     data.metaDescription || data.excerpt || "Add a description for this post.";
-  const displayUrl = `https://sasslight.jeremyalex64.workers.dev/blogs/${data.slug || "post-slug"}`;
+  const displayUrl = `https://sasslight.com/blogs/${data.slug || "post-slug"}`;
   const socialTitle = data.ogTitle || displayTitle;
   const socialDescription = data.ogDescription || displayDescription;
   const socialImage = data.ogImageUrl || data.coverImageUrl;
@@ -134,7 +134,7 @@ export function SeoPanels({ data }: { data: SeoPanelData }) {
                 }}
               />
               <strong style={{ fontSize: 12 }}>{check.label}</strong>
-              <span style={{ fontSize: 12, color: "#5b616b" }}>{check.detail}</span>
+              <span style={{ fontSize: 12 }}>{check.detail}</span>
             </li>
           ))}
         </ul>
@@ -161,6 +161,7 @@ export function SeoPanels({ data }: { data: SeoPanelData }) {
                   border: "1px solid #cbd0d6",
                   borderRadius: 4,
                   background: device === size ? "#eef2f7" : "#fff",
+                  color: "#1f2937",
                   padding: "4px 8px",
                   marginLeft: 4,
                   cursor: "pointer",
@@ -178,6 +179,7 @@ export function SeoPanels({ data }: { data: SeoPanelData }) {
             border: "1px solid #eceff1",
             borderRadius: 8,
             fontFamily: "Arial, sans-serif",
+            background: "#fff",
           }}
         >
           <div style={{ color: "#202124", fontSize: 14 }}>Sasslight</div>
@@ -233,12 +235,29 @@ export function SeoPanels({ data }: { data: SeoPanelData }) {
               Cover image preview
             </div>
           )}
-          <div style={{ padding: 12, background: "#f4f6f8" }}>
-            <div style={{ color: "#68717d", fontSize: 11, textTransform: "uppercase" }}>
-              sasslight.jeremyalex64.workers.dev
+          <div style={{ padding: 12, background: "#fff" }}>
+            <div style={{ color: "#4b5563", fontSize: 12, textTransform: "uppercase" }}>
+              sasslight.com
             </div>
-            <strong style={{ display: "block", marginTop: 5 }}>{socialTitle}</strong>
-            <div style={{ fontSize: 13, color: "#5b616b", marginTop: 4 }}>
+            <strong
+              style={{
+                display: "block",
+                marginTop: 5,
+                color: "#111827",
+                fontSize: 16,
+                lineHeight: 1.4,
+              }}
+            >
+              {socialTitle}
+            </strong>
+            <div
+              style={{
+                fontSize: 14,
+                color: "#374151",
+                lineHeight: 1.5,
+                marginTop: 4,
+              }}
+            >
               {socialDescription}
             </div>
           </div>

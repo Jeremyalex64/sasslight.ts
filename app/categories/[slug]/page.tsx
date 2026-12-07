@@ -30,7 +30,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${category.name} - Sasslight`,
       description: `Discover ${category.primaryKeyword} and ${category.keywords.slice(0, 3).join(", ")}. Your trusted source for quality affiliate products and exclusive deals.`,
-      url: `https://sasslight.jeremyalex64.workers.dev/categories/${slug}`,
+      url: `https://sasslight.com/categories/${slug}`,
       type: "website",
       images: [
         {

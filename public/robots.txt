@@ -17,4 +17,4 @@ Allow: /about
 Allow: /contact
 
 # Sitemap
-Sitemap: https://sasslight.jeremyalex64.workers.dev/sitemap.xml
+Sitemap: https://sasslight.com/sitemap.xml

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "About Us - Sasslight",
     description:
       "Learn about Sasslight and our mission to provide the best affiliate products and exclusive deals",
-    url: "https://sasslight.jeremyalex64.workers.dev/about",
+    url: "https://sasslight.com/about",
     type: "website",
   },
 };

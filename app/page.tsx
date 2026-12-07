@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     description:
       "Your trusted source for quality affiliate products and exclusive deals",
     type: "website",
-    url: "https://sasslight.jeremyalex64.workers.dev",
+    url: "https://sasslight.com",
     images: [
       {
         url: "https://sasslight.com/sasslight-logo.png",

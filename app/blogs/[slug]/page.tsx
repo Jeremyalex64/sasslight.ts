@@ -18,7 +18,7 @@ const Footer = dynamic(() => import("@/components/Footer"), {
 });
 
 export const revalidate = 3600;
-const siteUrl = "https://sasslight.jeremyalex64.workers.dev";
+const siteUrl = "https://sasslight.com";
 
 type PageProps = {
   params: Promise<{ slug: string }>;

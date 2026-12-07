@@ -5,7 +5,7 @@ import { seoCategories } from "@/lib/seo-categories";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://sasslight.jeremyalex64.workers.dev";
+  const baseUrl = "https://sasslight.com";
   const posts = await getSitemapPosts();
 
   const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
