@@ -49,7 +49,7 @@ export default async function Blogs() {
                   className="bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition"
                 >
                   {post.coverImage ? (
-                    <Link href={`/blogs/${post.slug.current}`}>
+                    <Link href={`/${post.slug.current}`}>
                       <div className="relative h-48 w-full">
                         <Image
                           src={urlFor(post.coverImage)
@@ -87,7 +87,7 @@ export default async function Blogs() {
                     </div>
                     <h2 className="text-xl font-semibold mb-3 text-white">
                       <Link
-                        href={`/blogs/${post.slug.current}`}
+                        href={`/${post.slug.current}`}
                         className="hover:text-amber-500 transition"
                       >
                         {post.title}
@@ -99,7 +99,7 @@ export default async function Blogs() {
                       </p>
                     ) : null}
                     <Link
-                      href={`/blogs/${post.slug.current}`}
+                      href={`/${post.slug.current}`}
                       className="text-amber-500 font-medium hover:text-amber-400 transition"
                       aria-label={`Read more about ${post.title}`}
                     >

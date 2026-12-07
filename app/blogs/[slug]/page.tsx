@@ -89,7 +89,7 @@ export async function generateMetadata({
   const ogImageUrl = ogImage
     ? urlFor(ogImage).width(1200).height(630).url()
     : undefined;
-  const canonicalUrl = post.seo?.canonicalUrl || `/blogs/${slug}`;
+  const canonicalUrl = post.seo?.canonicalUrl || `/${slug}`;
 
   return {
     title,
@@ -143,7 +143,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const relatedPosts = await getRelatedPosts(slug, post.categories || [], 3);
   const canonicalUrl = post.seo?.canonicalUrl
     ? new URL(post.seo.canonicalUrl, siteUrl).toString()
-    : `${siteUrl}/blogs/${slug}`;
+    : `${siteUrl}/${slug}`;
   const articleImage = post.seo?.ogImage || post.coverImage;
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -302,7 +302,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     relatedPosts.map((related) => (
                       <Link
                         key={related._id}
-                        href={`/blogs/${related.slug.current}`}
+                        href={`/${related.slug.current}`}
                         className="block group"
                       >
                         <h4 className="text-sm font-medium text-gray-200 group-hover:text-amber-500 transition">

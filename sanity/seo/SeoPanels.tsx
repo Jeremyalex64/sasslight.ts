@@ -85,7 +85,7 @@ export function SeoPanels({ data }: { data: SeoPanelData }) {
   const displayTitle = data.metaTitle || data.title || "Post title";
   const displayDescription =
     data.metaDescription || data.excerpt || "Add a description for this post.";
-  const displayUrl = `https://sasslight.com/blogs/${data.slug || "post-slug"}`;
+  const displayUrl = `https://sasslight.com/${data.slug || "post-slug"}`;
   const socialTitle = data.ogTitle || displayTitle;
   const socialDescription = data.ogDescription || displayDescription;
   const socialImage = data.ogImageUrl || data.coverImageUrl;
@@ -237,7 +237,7 @@ export function SeoPanels({ data }: { data: SeoPanelData }) {
           )}
           <div style={{ padding: 12, background: "#fff" }}>
             <div style={{ color: "#4b5563", fontSize: 12, textTransform: "uppercase" }}>
-              sasslight.com
+              {displayUrl.replace(/^https?:\/\//, "")}
             </div>
             <strong
               style={{
