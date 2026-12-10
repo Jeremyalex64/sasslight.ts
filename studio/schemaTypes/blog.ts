@@ -300,7 +300,7 @@ export const schemaTypes = [
                 type: "string",
                 title: "Placement / Zone ID",
                 description:
-                  "Enter the placement identifier from the provider, if required.",
+                  "For Adsterra, enter the key from its code snippet here. Do not paste the script itself.",
                 hidden: ({ parent }) =>
                   !parent?.network || parent.network === "adsense",
               },

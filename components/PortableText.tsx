@@ -2,6 +2,7 @@ import { PortableText as PortableTextComponent } from "@portabletext/react";
 import Image from "next/image";
 import { urlFor } from "@/sanity/image-url";
 import AdSenseUnit from "@/components/AdSenseUnit";
+import AdsterraUnit from "@/components/AdsterraUnit";
 
 type DataTableRow = {
   _key?: string;
@@ -85,6 +86,13 @@ function AdNetworkBlock({
         <AdSenseUnit
           adClient={value.adClient!}
           adSlot={value.adSlot!}
+          width={width}
+          height={height}
+          placement={placement}
+        />
+      ) : network === "adsterra" ? (
+        <AdsterraUnit
+          zoneKey={value.networkPlacementId ?? ""}
           width={width}
           height={height}
           placement={placement}
