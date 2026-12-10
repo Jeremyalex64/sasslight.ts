@@ -1,6 +1,7 @@
 import { PortableText as PortableTextComponent } from "@portabletext/react";
 import Image from "next/image";
 import { urlFor } from "@/sanity/image-url";
+import AdSenseUnit from "@/components/AdSenseUnit";
 
 type DataTableRow = {
   _key?: string;
@@ -26,6 +27,48 @@ type FaqValue = {
   title?: string;
   items?: (FaqItemValue | null)[] | null;
 };
+
+type AdSenseValue = {
+  adSlot?: string;
+  adClient?: string;
+  width?: number;
+  height?: number;
+};
+
+function AdSenseBlock({
+  value,
+  placement,
+}: {
+  value?: AdSenseValue;
+  placement: "inline" | "sidebar";
+}) {
+  if (!value?.adSlot || !value.adClient) return null;
+
+  const visibilityClass =
+    placement === "inline" ? "lg:hidden" : "hidden lg:flex";
+  const containerClass =
+    placement === "sidebar"
+      ? "bg-gray-800 rounded-lg shadow-md p-2"
+      : "";
+  const marginClass = placement === "sidebar" ? "my-0" : "my-8";
+  const width = value.width ?? 300;
+  const height = value.height ?? 250;
+
+  return (
+    <div
+      className={`${marginClass} flex justify-center ${visibilityClass} ${containerClass}`}
+      style={{ minHeight: `${height}px` }}
+    >
+      <AdSenseUnit
+        adClient={value.adClient}
+        adSlot={value.adSlot}
+        width={width}
+        height={height}
+        placement={placement}
+      />
+    </div>
+  );
+}
 
 const components = {
   types: {
@@ -101,24 +144,9 @@ const components = {
         </div>
       );
     },
-    adsense: ({ value }: any) => {
-      if (!value.adSlot || !value.adClient) return null;
-
-      return (
-        <div className="my-8 flex justify-center">
-          <ins
-            className="adsbygoogle"
-            style={{
-              display: "inline-block",
-              width: `${value.width}px`,
-              height: `${value.height}px`,
-            }}
-            data-ad-client={value.adClient}
-            data-ad-slot={value.adSlot}
-          />
-        </div>
-      );
-    },
+    adsense: ({ value }: { value: AdSenseValue }) => (
+      <AdSenseBlock value={value} placement="inline" />
+    ),
     callout: ({ value }: any) => {
       const styleColors = {
         info: "bg-blue-50 border-blue-200 text-blue-800 dark:bg-blue-900/20 dark:border-blue-800 dark:text-blue-300",
@@ -339,10 +367,29 @@ const components = {
   ),
 };
 
+const sidebarComponents = {
+  ...components,
+  types: {
+    ...components.types,
+    adsense: ({ value }: { value: AdSenseValue }) => (
+      <AdSenseBlock value={value} placement="sidebar" />
+    ),
+  },
+};
+
 interface PortableTextProps {
   value: any;
+  adPlacement?: "inline" | "sidebar";
 }
 
-export default function PortableText({ value }: PortableTextProps) {
-  return <PortableTextComponent value={value} components={components} />;
+export default function PortableText({
+  value,
+  adPlacement = "inline",
+}: PortableTextProps) {
+  return (
+    <PortableTextComponent
+      value={value}
+      components={adPlacement === "sidebar" ? sidebarComponents : components}
+    />
+  );
 }
