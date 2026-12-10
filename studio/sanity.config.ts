@@ -1,7 +1,9 @@
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
+import {createElement} from 'react'
 import {schemaTypes} from './schemaTypes'
+import {BlogBodyInput} from './components/BlogBodyInput'
 
 export default defineConfig({
   name: 'default',
@@ -11,6 +13,21 @@ export default defineConfig({
   dataset: 'production',
 
   plugins: [structureTool(), visionTool()],
+
+  form: {
+    components: {
+      input: (props) => {
+        if (props.path.length !== 1 || props.path[0] !== 'content') {
+          return props.renderDefault(props)
+        }
+
+        return createElement(BlogBodyInput, {
+          value: props.value,
+          renderDefault: () => props.renderDefault(props),
+        })
+      },
+    },
+  },
 
   schema: {
     types: schemaTypes,

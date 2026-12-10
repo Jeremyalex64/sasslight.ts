@@ -28,21 +28,34 @@ type FaqValue = {
   items?: (FaqItemValue | null)[] | null;
 };
 
-type AdSenseValue = {
+type AdNetworkValue = {
+  network?: string;
+  customNetworkName?: string;
   adSlot?: string;
   adClient?: string;
+  networkPublisherId?: string;
+  networkPlacementId?: string;
   width?: number;
   height?: number;
 };
 
-function AdSenseBlock({
+const adNetworkTitles: Record<string, string> = {
+  adsense: "Google AdSense",
+  adsterra: "Adsterra",
+  mediavine: "Mediavine",
+  ezoic: "Ezoic",
+  mediaNet: "Media.net",
+  monetag: "Monetag",
+};
+
+function AdNetworkBlock({
   value,
   placement,
 }: {
-  value?: AdSenseValue;
+  value?: AdNetworkValue;
   placement: "inline" | "sidebar";
 }) {
-  if (!value?.adSlot || !value.adClient) return null;
+  if (!value) return null;
 
   const visibilityClass =
     placement === "inline" ? "lg:hidden" : "hidden lg:flex";
@@ -53,19 +66,37 @@ function AdSenseBlock({
   const marginClass = placement === "sidebar" ? "my-0" : "my-8";
   const width = value.width ?? 300;
   const height = value.height ?? 250;
+  const network = value.network ?? "adsense";
+  const networkName =
+    network === "other"
+      ? value.customNetworkName || "Other network"
+      : adNetworkTitles[network] || "Ad network";
+
+  if (network === "adsense" && (!value.adSlot || !value.adClient)) {
+    return null;
+  }
 
   return (
     <div
       className={`${marginClass} flex justify-center ${visibilityClass} ${containerClass}`}
       style={{ minHeight: `${height}px` }}
     >
-      <AdSenseUnit
-        adClient={value.adClient}
-        adSlot={value.adSlot}
-        width={width}
-        height={height}
-        placement={placement}
-      />
+      {network === "adsense" ? (
+        <AdSenseUnit
+          adClient={value.adClient!}
+          adSlot={value.adSlot!}
+          width={width}
+          height={height}
+          placement={placement}
+        />
+      ) : (
+        <div
+          className="flex items-center justify-center rounded bg-gray-700 px-4 text-center text-sm text-gray-300"
+          style={{ width: `${width}px`, height: `${height}px` }}
+        >
+          {networkName} integration not configured
+        </div>
+      )}
     </div>
   );
 }
@@ -144,8 +175,8 @@ const components = {
         </div>
       );
     },
-    adsense: ({ value }: { value: AdSenseValue }) => (
-      <AdSenseBlock value={value} placement="inline" />
+    adsense: ({ value }: { value: AdNetworkValue }) => (
+      <AdNetworkBlock value={value} placement="inline" />
     ),
     callout: ({ value }: any) => {
       const styleColors = {
@@ -371,8 +402,8 @@ const sidebarComponents = {
   ...components,
   types: {
     ...components.types,
-    adsense: ({ value }: { value: AdSenseValue }) => (
-      <AdSenseBlock value={value} placement="sidebar" />
+    adsense: ({ value }: { value: AdNetworkValue }) => (
+      <AdNetworkBlock value={value} placement="sidebar" />
     ),
   },
 };

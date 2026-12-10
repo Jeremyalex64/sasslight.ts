@@ -259,19 +259,68 @@ export const schemaTypes = [
           {
             name: "adsense",
             type: "object",
-            title: "AdSense Ad",
+            title: "Ad Network Ad",
             fields: [
+              {
+                name: "network",
+                type: "string",
+                title: "Ad Network",
+                description:
+                  "Select the provider for this placement. Non-AdSense providers will need a frontend integration before they can serve ads. Do not enter scripts or HTML here.",
+                initialValue: "adsense",
+                options: {
+                  list: [
+                    { title: "Google AdSense", value: "adsense" },
+                    { title: "Adsterra", value: "adsterra" },
+                    { title: "Mediavine", value: "mediavine" },
+                    { title: "Ezoic", value: "ezoic" },
+                    { title: "Media.net", value: "mediaNet" },
+                    { title: "Monetag", value: "monetag" },
+                    { title: "Other", value: "other" },
+                  ],
+                },
+              },
+              {
+                name: "customNetworkName",
+                type: "string",
+                title: "Other Network Name",
+                hidden: ({ parent }) => parent?.network !== "other",
+              },
+              {
+                name: "networkPublisherId",
+                type: "string",
+                title: "Publisher / Account ID",
+                description:
+                  "Enter the non-secret publisher identifier required by the selected provider. Do not enter API keys or scripts.",
+                hidden: ({ parent }) =>
+                  !parent?.network || parent.network === "adsense",
+              },
+              {
+                name: "networkPlacementId",
+                type: "string",
+                title: "Placement / Zone ID",
+                description:
+                  "Enter the placement identifier from the provider, if required.",
+                hidden: ({ parent }) =>
+                  !parent?.network || parent.network === "adsense",
+              },
               {
                 name: "adSlot",
                 type: "string",
-                title: "Ad Slot ID",
+                title: "AdSense Ad Slot ID",
                 description: "Your Google AdSense ad slot ID",
+                hidden: ({ parent }) =>
+                  parent?.network !== undefined &&
+                  parent.network !== "adsense",
               },
               {
                 name: "adClient",
                 type: "string",
-                title: "Ad Client ID",
+                title: "AdSense Publisher ID",
                 description: "Your Google AdSense publisher ID (ca-pub-xxx)",
+                hidden: ({ parent }) =>
+                  parent?.network !== undefined &&
+                  parent.network !== "adsense",
               },
               {
                 name: "width",
@@ -288,12 +337,26 @@ export const schemaTypes = [
             ],
             preview: {
               select: {
+                network: "network",
+                customNetworkName: "customNetworkName",
                 adSlot: "adSlot",
+                networkPlacementId: "networkPlacementId",
               },
-              prepare({ adSlot }) {
+              prepare({ network, customNetworkName, adSlot, networkPlacementId }) {
+                const titles: Record<string, string> = {
+                  adsense: "Google AdSense",
+                  adsterra: "Adsterra",
+                  mediavine: "Mediavine",
+                  ezoic: "Ezoic",
+                  mediaNet: "Media.net",
+                  monetag: "Monetag",
+                  other: customNetworkName || "Other ad network",
+                };
+
                 return {
-                  title: "AdSense Ad",
-                  subtitle: adSlot,
+                  title: `${titles[network || "adsense"] || "Ad network"} Ad`,
+                  subtitle:
+                    network === "adsense" ? adSlot : networkPlacementId,
                 };
               },
             },
