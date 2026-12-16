@@ -15,8 +15,14 @@ export default defineConfig({
     structureTool({
       structure: (S) =>
         S.list()
-          .title("Content")
-          .items([S.documentTypeListItem("blog").title("Blog Posts")]),
+          .title("Sasslight Content")
+          .items([
+            S.documentTypeListItem("niche").title("Niches"),
+            S.documentTypeListItem("blog").title("Articles"),
+            S.documentTypeListItem("affiliateProduct").title(
+              "Affiliate Products",
+            ),
+          ]),
     }),
   ],
 

@@ -7,6 +7,7 @@ export default defineCliConfig({
   },
   studioHost: "sasslight2",
   deployment: {
+    appId: "paqhgn8irl26f9el8exon0t8",
     autoUpdates: true,
   },
 });

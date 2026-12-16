@@ -12,7 +12,19 @@ export default defineConfig({
   projectId: 'uufsl4zl',
   dataset: 'production',
 
-  plugins: [structureTool(), visionTool()],
+  plugins: [
+    structureTool({
+      structure: (S) =>
+        S.list()
+          .title('Sasslight Content')
+          .items([
+            S.documentTypeListItem('niche').title('Niches'),
+            S.documentTypeListItem('blog').title('Articles'),
+            S.documentTypeListItem('affiliateProduct').title('Affiliate Products'),
+          ]),
+    }),
+    visionTool(),
+  ],
 
   form: {
     components: {

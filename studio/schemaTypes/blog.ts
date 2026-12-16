@@ -1,4 +1,5 @@
 import { defineArrayMember, defineType, defineField } from "sanity";
+import { createArticleRelationshipFields } from "../../sanity/schemas/articleRelationships.js";
 
 const fontFamilies = [
   { title: "Inter", value: "Inter, sans-serif" },
@@ -425,6 +426,11 @@ export const schemaTypes = [
         options: {
           layout: "tags",
         },
+      }),
+      ...createArticleRelationshipFields({
+        defineField,
+        defineArrayMember,
+        group: "content",
       }),
     ],
     preview: {
