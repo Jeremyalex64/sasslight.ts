@@ -22,7 +22,7 @@ const Footer = dynamic(() => import("@/components/Footer"), {
   loading: () => <footer className="h-16 bg-gray-900" />,
 });
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 const siteUrl = "https://sasslight.com";
 
@@ -78,7 +78,7 @@ function getDescription(article) {
 }
 
 function getCanonicalUrl(article) {
-  const canonical = article.seo?.canonicalUrl || `/${article.slug}`;
+  const canonical = article.seo?.canonicalUrl || `/blogs/${article.slug}`;
   return new URL(canonical, siteUrl).toString();
 }
 
@@ -234,7 +234,7 @@ export default async function BlogPostPage({ params }) {
 
   breadcrumbItems.push({
     label: article.title,
-    href: `/${article.slug}`,
+    href: `/blogs/${article.slug}`,
   });
 
   return (

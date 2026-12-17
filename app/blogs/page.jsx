@@ -13,7 +13,7 @@ const Footer = dynamic(() => import("@/components/Footer"), {
   loading: () => <footer className="h-16 bg-gray-900" />,
 });
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export const metadata = {
   title: "Blog - Sasslight Affiliate Marketing Insights",

@@ -3,7 +3,7 @@ import SanityImage from "./SanityImage";
 
 function getArticleHref(slug) {
   const value = typeof slug === "string" ? slug : slug?.current;
-  return value ? `/${value}` : null;
+  return value ? `/blogs/${value}` : null;
 }
 
 export default function ArticleCard({ article }) {

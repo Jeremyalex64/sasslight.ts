@@ -1,7 +1,7 @@
 import { getActiveNiches, getSitemapArticles } from "@/sanity/content-queries";
 import { seoCategories } from "@/lib/seo-categories";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export default async function sitemap() {
   const baseUrl = "https://sasslight.com";
@@ -11,7 +11,7 @@ export default async function sitemap() {
   ]);
 
   const articleEntries = articles.map((article) => ({
-    url: `${baseUrl}/${article.slug}`,
+    url: `${baseUrl}/blogs/${article.slug}`,
     lastModified: article._updatedAt
       ? new Date(article._updatedAt)
       : article.publishedAt
